@@ -17,7 +17,6 @@ const initRoutes = require('./routes');
 const SocketService = require('./sockets');
 
 const app = express();
-
 const startServer = () => {
   app.use(express.json({ limit: '100mb' }));
   app.use(express.urlencoded({ limit: '100mb', extended: true }));
@@ -31,9 +30,9 @@ const startServer = () => {
     swaggerUi.setup(openapiSpecification, {
       swaggerOptions: {
         persistAuthorization: true, // ✅ Giữ lại token khi reload trang
-        withCredentials: true // ✅ Cho phép gửi cookies/authorization header
-      }
-    })
+        withCredentials: true, // ✅ Cho phép gửi cookies/authorization header
+      },
+    }),
   );
   i18next
     .use(Backend) // Sử dụng file backend để load tệp JSON
@@ -44,15 +43,15 @@ const startServer = () => {
       saveMissing: true, // Tự động thêm key còn thiếu vào file JSON
       // debug: true, // Hiển thị log trong quá trình phát triển (tắt khi deploy)
       backend: {
-        loadPath: path.join(__dirname, 'locales/{{lng}}/{{ns}}.json') // Đường dẫn tới tệp JSON
+        loadPath: path.join(__dirname, 'locales/{{lng}}/{{ns}}.json'), // Đường dẫn tới tệp JSON
       },
       detection: {
         order: ['querystring', 'cookie', 'header'], // Thứ tự phát hiện ngôn ngữ
-        caches: ['cookie'] // Lưu ngôn ngữ đã chọn vào cookie
+        caches: ['cookie'], // Lưu ngôn ngữ đã chọn vào cookie
       },
       interpolation: {
-        escapeValue: false // Không cần escape HTML vì đã sử dụng Express
-      }
+        escapeValue: false, // Không cần escape HTML vì đã sử dụng Express
+      },
     });
   app.use(i18nextMiddleware.handle(i18next));
   initQueues(app);
