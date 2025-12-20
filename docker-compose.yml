@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    deploy:
+      replicas: 3 # chạy 3 container instance song song
+    restart: unless-stopped # 🔑 auto restart nếu crash hoặc reboot
+    environment:
+      - PORT=3000
